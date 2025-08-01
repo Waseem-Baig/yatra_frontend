@@ -1,0 +1,358 @@
+
+/* Modern Google Fonts Integration */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Font and Animation Classes */
+@layer base {
+  * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-optical-sizing: auto;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-optical-sizing: auto;
+  }
+  
+  /* Font Family Utility Classes */
+  .font-inter {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-poppins {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-montserrat {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-roboto {
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Legacy font classes for backward compatibility */
+  .font-source {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-playfair {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Legacy support for existing classes */
+  .font-poppins {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-inter {
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Elevator-themed design system with metallic textures and industrial elegance 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Elevator Theme - Modern and Professional */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    
+    /* Dark Elevator Panel Colors */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Elevator Blue Theme */
+    --primary: 214 100% 50%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Dark Steel Secondary */
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Dark Muted */
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 63%;
+    
+    /* Electric Accent */
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 98%;
+    
+    /* Elevator-specific design tokens */
+    --elevator-gold: 45 100% 51%;
+    --elevator-silver: 0 0% 75%;
+    --elevator-steel: 210 11% 15%;
+    
+    /* Dark steel-themed elevator colors */
+    --steel-dark: 210 11% 25%;
+    --steel-medium: 210 11% 15%;
+    --steel-light: 210 11% 35%;
+    --steel-accent: 214 100% 50%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Dark Elevator Panel Borders */
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 214 100% 50%;
+    
+    /* Design system enhancements */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(0 0% 1%));
+    --shadow-dramatic: 0 25px 50px -12px hsl(0 0% 0% / 0.8);
+    --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Additional light theme refinements if needed */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+  /* Elevator-themed animations and utilities */
+@layer utilities {
+  /* Enhanced Text Visibility for dark backgrounds only */
+  .elevator-text-glow {
+    color: #1f2937;
+    text-shadow: none;
+  }
+  
+  /* Use this class only on dark backgrounds */
+  .elevator-text-glow-dark-bg {
+    color: #ffffff;
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.8),
+      0 0 20px rgba(255, 255, 255, 0.6),
+      0 0 30px rgba(255, 255, 255, 0.4);
+  }
+  
+  /* Elevator Door Animations */
+  .elevator-doors-open {
+    animation: elevatorDoorsOpen 1.5s ease-out forwards;
+  }
+  
+  .elevator-doors-close {
+    animation: elevatorDoorsClose 1.5s ease-in forwards;
+  }
+  
+  /* Floor Transition */
+  .floor-transition {
+    animation: floorTransition 0.8s ease-in-out;
+  }
+  
+  /* LED Glow Effect */
+  .led-glow {
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  
+  /* Elevator Panel Glow */
+  .panel-glow {
+    box-shadow: 
+      0 0 10px hsl(var(--primary) / 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Steel Texture */
+  .steel-texture {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--secondary)) 0%,
+      hsl(var(--muted)) 25%,
+      hsl(var(--secondary)) 50%,
+      hsl(var(--muted)) 75%,
+      hsl(var(--secondary)) 100%
+    );
+    background-size: 40px 40px;
+  }
+  
+  /* Glass Reflection */
+  .glass-reflection {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Elevator Button */
+  .elevator-button {
+    position: relative;
+    background: radial-gradient(circle at 30% 30%, 
+      hsl(var(--secondary)), 
+      hsl(var(--muted))
+    );
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s ease;
+  }
+  
+  .elevator-button:hover {
+    box-shadow: 
+      0 0 15px hsl(var(--primary) / 0.5),
+      inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  .elevator-button:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Utility animations */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 2s ease-in-out infinite;
+  }
+
+  .animate-stagger-in {
+    animation: staggerIn 0.6s ease-out forwards;
+  }
+}
+
+/* Elevator-specific keyframe animations */
+@keyframes elevatorDoorsOpen {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes elevatorDoorsClose {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes floorTransition {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideUp {
+  0%, 100% {
+    transform: translateY(20px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+
+@keyframes staggerIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Elevator-themed scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.8)
+  );
+  border-radius: 4px;
+  border: 1px solid hsl(var(--border));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--accent)),
+    hsl(var(--accent) / 0.8)
+  );
+}
+
+/* Custom logo spin animation */
+@keyframes logo-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
